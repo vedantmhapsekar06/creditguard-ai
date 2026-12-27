@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CreditGuard AI</title>
+  <meta name="description" content="Credit card default risk with explanations">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="rail">
+    <a class="brand" href="#portfolio"><img src="icon.svg" alt="" width="30" height="30"><span>CreditGuard</span></a>
+    <nav aria-label="Main">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#assess">Assess a client</a>
+      <a href="#models">Model results</a>
+      <a href="#drivers">Risk drivers</a>
+      <a href="#fairness">Fairness</a>
+    </nav>
+    <p class="rail-note">30,000 card clients in Taiwan, April to September 2005. A learning project, not credit advice.</p>
+  </aside>
+
+  <main>
+    <section id="portfolio" class="page" hidden>
+      <header><h1>Portfolio</h1><p>Who defaulted the following month, and what their accounts looked like before.</p></header>
+      <form class="filters" id="filters" aria-label="Filter clients"></form>
+      <div id="portfolio-body">
+        <div class="tiles" id="tiles"></div>
+        <div class="grid">
+          <article class="card wide" id="c-status"></article>
+          <article class="card" id="c-months"></article>
+          <article class="card" id="c-bands"></article>
+          <article class="card wide" id="c-heat"></article>
+          <article class="card" id="c-use"></article>
+          <article class="card" id="c-paid"></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="assess" class="page" hidden>
+      <header><h1>Assess a client</h1><p>Estimate the chance of missing next month's payment, and see what drives it. Results update as you type.</p></header>
+      <div class="loader">
+        <span>Load a real client the model never trained on:</span>
+        <div id="band-buttons" class="buttons"></div>
+      </div>
+      <div class="assess">
+        <form class="card" id="client-form" novalidate>
+          <label class="limit">Credit limit (NT$)<input type="number" id="limit" min="1000" max="10000000" step="1000" required></label>
+          <div class="scroll"><table class="history">
+            <thead><tr><th scope="col">Month</th><th scope="col">Repayment status</th><th scope="col">Bill (NT$)</th><th scope="col">Paid (NT$)</th></tr></thead>
+            <tbody id="history"></tbody>
+          </table></div>
+          <p class="hint">A payment made in one month settles the bill of the month before. Sex, age, education and marital status are not used.</p>
+        </form>
+        <div class="card result" id="result" aria-live="polite"></div>
+      </div>
+      <article class="card" id="reasons"></article>
+    </section>
+
+    <section id="models" class="page" hidden>
+      <header><h1>Model results</h1><p id="models-lead"></p></header>
+      <div class="tiles" id="model-tiles"></div>
+      <div class="grid">
+        <article class="card wide" id="c-threshold"></article>
+        <article class="card" id="c-roc"></article>
+        <article class="card" id="c-pr"></article>
+        <article class="card" id="c-cal"></article>
+        <article class="card" id="c-cv"></article>
+        <article class="card wide" id="c-test"></article>
+      </div>
+    </section>
+
+    <section id="drivers" class="page" hidden>
+      <header><h1>Risk drivers</h1><p>SHAP values split every prediction into the push each feature gave it. These views average over the hold-out clients.</p></header>
+      <div class="grid">
+        <article class="card" id="c-groups"></article>
+        <article class="card" id="c-importance"></article>
+        <article class="card wide" id="c-dependence"></article>
+      </div>
+    </section>
+
+    <section id="fairness" class="page" hidden>
+      <header><h1>Fairness</h1><p>The model never sees sex, age, education or marital status. It can still treat groups differently, so this page checks.</p></header>
+      <div class="grid">
+        <article class="card wide" id="c-fair"></article>
+        <article class="card wide" id="c-ablation"></article>
+        <article class="card wide" id="c-limits"></article>
+      </div>
+    </section>
+    <div id="error" class="error" role="alert" hidden></div>
+  </main>
+  <div id="tip" class="tip" role="status" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

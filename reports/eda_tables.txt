@@ -1,0 +1,96 @@
+
+[status]
+                 clients  default_rate   ci95
+status_band                                  
+No spending         2167         0.132  0.014
+Paid in full        4528         0.170  0.011
+Carried balance    11820         0.126  0.006
+1 month late        2949         0.342  0.017
+2 months late       2143         0.693  0.020
+3+ months late       365         0.721  0.046
+
+[limit_band]
+            clients  default_rate   ci95
+limit_band                              
+Up to 50K      6163         0.320  0.012
+50-100K        3852         0.255  0.014
+100-200K       6277         0.196  0.010
+200-300K       4034         0.163  0.011
+Over 300K      3646         0.128  0.011
+
+[use_band]
+           clients  default_rate   ci95
+use_band                               
+None          2057         0.249  0.019
+0-25%         9103         0.170  0.008
+25-50%        2868         0.214  0.015
+50-75%        2885         0.262  0.016
+75-100%       5361         0.255  0.012
+Over 100%     1698         0.299  0.022
+
+[paid_band]
+           clients  default_rate   ci95
+paid_band                              
+Up to 3%       452         0.580  0.046
+3-6%          7594         0.264  0.010
+6-20%         3993         0.235  0.013
+20-60%        3405         0.185  0.013
+Over 60%      8528         0.172  0.008
+
+[sex]
+        clients  default_rate   ci95
+sex                                 
+Female    14430         0.208  0.007
+Male       9542         0.241  0.009
+
+[education]
+                 clients  default_rate   ci95
+education                                    
+Graduate school     8473         0.196  0.008
+High school         3871         0.249  0.014
+Other                378         0.074  0.026
+University         11250         0.236  0.008
+
+[marriage]
+          clients  default_rate   ci95
+marriage                              
+Married     10887         0.233  0.008
+Other         312         0.237  0.047
+Single      12773         0.211  0.007
+
+[age_band]
+          clients  default_rate   ci95
+age_band                              
+21-29        7676         0.232  0.009
+30-39        9018         0.201  0.008
+40-49        5158         0.228  0.011
+50+          2120         0.251  0.018
+
+[correlation]
+                spearman
+delay_1            0.394
+months_delayed     0.391
+max_delay          0.377
+delay_2            0.340
+delay_3            0.296
+months_unpaid      0.282
+delay_4            0.275
+delay_5            0.264
+delay_6            0.243
+pay_total         -0.178
+limit_bal         -0.171
+pay_amt_1         -0.165
+pay_amt_2         -0.154
+pay_amt_3         -0.143
+pay_amt_4         -0.129
+
+[bill_correlation]
+            bill_amt_1  bill_amt_2  ...  bill_amt_5  bill_amt_6
+bill_amt_1       1.000       0.911  ...       0.767       0.730
+bill_amt_2       0.911       1.000  ...       0.801       0.762
+bill_amt_3       0.857       0.909  ...       0.847       0.801
+bill_amt_4       0.806       0.848  ...       0.902       0.846
+bill_amt_5       0.767       0.801  ...       1.000       0.902
+bill_amt_6       0.730       0.762  ...       0.902       1.000
+
+[6 rows x 6 columns]

@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[train,dev]"
+      - run: ruff check .
+      - run: pytest -q
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t creditguard .
+      - name: Start the container and check that it answers
+        run: |
+          docker run -d -p 7860:7860 creditguard
+          curl --retry 15 --retry-delay 2 --retry-all-errors -fsS localhost:7860/api/health
